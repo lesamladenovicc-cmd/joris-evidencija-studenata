@@ -1,0 +1,126 @@
+let studenti = [
+    {
+        brojIndeksa: "RA 12/2024",
+        imePrezime: "Pera Peric",
+        godineStudija: 2,
+        smer: "Informatika",
+        datumUpisa: "2024-09-01",
+        naBudzetu: true
+    },
+    {
+        brojIndeksa: "13/2025",
+        imePrezime: "Mika Mikic",
+        godineStudija: 2,
+        smer: "Informatika",
+        datumUpisa: "2024-05-01",
+        naBudzetu: false
+    }
+
+];
+
+const studentsTableBody = document.getElementById("students-table-body");
+
+const studentForm = document.getElementById("student-form");
+const indeNumberInput = document.getElementById("index-number");
+const studentNameInput = document.getElementById("student-name");
+const studyYearInput = document.getElementById("study-year");
+const departmentInput = document.getElementById("department");
+const enrollmentDateInput = document.getElementById("enrollment-date");
+const isBudgetInput = document.getElementById("is-budget");
+
+function procitajPodatkeIzForme() {
+    return {
+        brojIndeksa: indeNumberInput.value,
+        imePrezime: studentNameInput.value,
+        godineStudija: studyYearInput.value,
+        smer: departmentInput.value,
+        datumUpisa: enrollmentDateInput.value,
+        naBudzetu: isBudgetInput.checked
+    };
+}
+function popuniFormuIzStudenta(student) {
+    indeNumberInput.value = student.brojIndeksa;
+    studentNameInput.value = student.imePrezime;
+    studyYearInput.value = student.godineStudija;
+    departmentInput.value = student.smer;
+    enrollmentDateInput.value = student.datumUpisa;
+    isBudgetInput.checked = student.naBudzetu;
+}
+
+function iscrtajTabelu() {
+    const nizRedova = studenti.map(student => `
+        <tr data-broj-indeksa = "${student.brojIndeksa}">
+            <td>${student.brojIndeksa}</td>
+            <td>${student.imePrezime}</td>
+            <td>${student.godineStudija}</td>
+            <td>${student.smer}</td>
+            <td>${student.datumUpisa}</td>
+            <td>${student.naBudzetu ? 'Da' : 'Ne'}</td>
+            <td>
+                <button
+                    type = "button"
+                    class = "obrisi-dugme" data-broj-indeksa = "${student.brojIndeksa}">
+                    x
+                </button>
+            </td>
+
+        </tr>
+        `);
+
+    studentsTableBody.innerHTML = nizRedova.join("");
+    poveziKlikNaRedovi();
+    poveziKlikNaDugmeZaBrisanje();
+}
+
+
+function poveziKlikNaRedovi() {
+    const redovi = studentsTableBody.querySelectorAll("tr");
+
+    redovi.forEach(red => {
+        red.addEventListener("click", () => {
+            const brojIndeksa = red.dataset.brojIndeksa; // korisitmo Camel Case
+
+            izaberiStudentaIzTabele(brojIndeksa);
+        });
+    });
+}
+
+function poveziKlikNaDugmeZaBrisanje() {
+    const dugmadZaBrisanje = studentsTableBody.querySelectorAll(".obrisi-dugme");
+    dugmadZaBrisanje.forEach(dugme => {
+        dugme.addEventListener("click", event => {
+            event.stopPropagation();
+            obrisiStudentaPoBrojuIndeksa(dugme.dataset.brojIndeksa);
+        })
+    })
+}
+
+function sacuvajStudenta() {
+    const podaci = procitajPodatkeIzForme();
+
+    const indeksPostojeceg = studenti.findIndex(s => s.brojIndeksa === podaci.brojIndeksa);
+    if (indeksPostojeceg === -1) {
+        studenti.push(podaci);
+    } else {
+        studenti[indeksPostojeceg] = podaci;
+    }
+    iscrtajTabelu();
+
+}
+
+function izaberiStudentaIzTabele(brojIndeksa) {
+    const izabraniStudent = studenti.find(s => s.brojIndeksa === brojIndeksa);
+    if (!izabraniStudent) return;
+
+    popuniFormuIzStudenta(izabraniStudent);
+}
+function obrisiStudentaPoBrojuIndeksa(brojIndeksaZaBrisanje) {
+    studenti = studenti.filter(s => s.brojIndeksa !== brojIndeksaZaBrisanje);
+    iscrtajTabelu();
+}
+studentForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    sacuvajStudenta();
+});
+
+iscrtajTabelu();
