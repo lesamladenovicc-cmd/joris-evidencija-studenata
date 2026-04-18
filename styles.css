@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 92%;
+    max-width: 1050px;
+    margin: 24px auto;
+    padding: 16px;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.content-layout {
+    display: flex;
+    gap: 16px;
+}
+
+.card {
+    flex: 1;
+    border: 1px solid #cccccc;
+    padding: 12px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bbbbbb;
+    font-size: 14px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+}
+
+button {
+    padding: 8px 12px;
+    border: 1px solid #999999;
+    background-color: #eeeeee;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid #bbbbbb;
+    padding: 8px;
+    text-align: left;
+}
+
+#students-table-body tr {
+    cursor: pointer;
+}
+
+#students-table-body tr:hover {
+    background-color: #f3f3f3;
+}
+
+.akcije-kolona {
+    width: 76px;
+    text-align: center;
+}
+
+td.akcije-celija {
+    text-align: center;
+}
+
+.obrisi-dugme {
+    padding: 3px 8px;
+    border: 1px solid #bb7777;
+    background-color: #ffeaea;
+    line-height: 1;
+}
+
+.obrisi-dugme:hover {
+    background-color: #ffdede;
+}

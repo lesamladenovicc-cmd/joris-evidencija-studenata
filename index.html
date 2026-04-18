@@ -1,16 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="sr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evidencija studenata - CRUD primer</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body>
+    <div class="container">
+        <h1>Evidencija studenata</h1>
 
+        <div class="content-layout">
+            <section class="card form-section">
+                <h2>Unos i izmena studenta</h2>
+
+                <form id="student-form">
+                    <div class="form-group">
+                        <label for="index-number">Broj indeksa</label>
+                        <input type="text" id="index-number" name="indexNumber" placeholder="npr. RA 12/2024" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student-name">Ime i prezime</label>
+                        <input type="text" id="student-name" name="studentName" placeholder="Unesite ime i prezime" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="study-year">Godina studija</label>
+                        <input type="number" id="study-year" name="studyYear" min="1" max="6" placeholder="1-6" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Smer</label>
+                        <select id="department" name="department" required>
+                            <option value="">Izaberite smer</option>
+                            <option value="Informatika">Informatika</option>
+                            <option value="Matematika">Matematika</option>
+                            <option value="Fizika">Fizika</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enrollment-date">Datum upisa</label>
+                        <input type="date" id="enrollment-date" name="enrollmentDate" required />
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label for="is-budget">
+                            <input type="checkbox" id="is-budget" name="isBudget" />
+                            Student je na budzetu
+                        </label>
+                    </div>
+
+                    <button type="submit">Sacuvaj</button>
+                </form>
+            </section>
+
+            <section class="card table-section">
+                <h2>Spisak studenata</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Broj indeksa</th>
+                            <th>Ime i prezime</th>
+                            <th>Godina studija</th>
+                            <th>Smer</th>
+                            <th>Datum upisa</th>
+                            <th>Budzet</th>
+                            <th class="akcije-kolona">Akcije</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-table-body"></tbody>
+                </table>
+            </section>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
 </body>
-<script src="index.js"></script>
-
 </html>
