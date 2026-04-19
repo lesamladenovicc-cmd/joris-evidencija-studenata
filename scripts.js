@@ -124,3 +124,8 @@ studentForm.addEventListener("submit", function (event) {
 });
 
 iscrtajTabelu();
+
+// you dont know js
+//knjiga
+
+//odin projects
