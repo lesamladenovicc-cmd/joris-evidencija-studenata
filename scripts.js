@@ -49,12 +49,14 @@ function iscrtajTabelu() {
         </tr>
         `)
         studentsTableBody.innerHTML = nizRedova.join("");
+
+        brisanjeStudenta();
 }
 
 function sacuvajStudenta(){
     const podaci = procitajPodatkeIzForme();
 
-    const indeksPostojeceg = studenti.findIndex(s => s.brojIndeksa === podaci.indeksPostojeceg);
+    const indeksPostojeceg = studenti.findIndex(s => s.brojIndeksa === podaci.brojIndeksa);// zasto nije podaci.indeksPostojeceg
     if(indeksPostojeceg === -1){
         studenti.push(podaci);
     }else{
@@ -64,6 +66,22 @@ function sacuvajStudenta(){
 
 }
 
+function obrisiStudentaPoBrojuIndeksa(brojIndeksaZaBrisanje){
+    studenti = studenti.filter(s => s.brojIndeksa !== brojIndeksaZaBrisanje);
+    iscrtajTabelu();
+}
+
+function brisanjeStudenta(){
+    const dugmeZaBrisanje = studentsTableBody.querySelectorAll(".obrisi-dugme");
+    dugmeZaBrisanje.forEach(dugme => {
+        dugme.addEventListener("click", event => {
+            event.stopPropagation();
+            obrisiStudentaPoBrojuIndeksa(dugme.dataset.brojIndeksa);
+        });
+    });
+}
+
+
 studentsForm.addEventListener("submit", function(event){
     event.preventDefault();
     sacuvajStudenta();
@@ -72,6 +90,7 @@ studentsForm.addEventListener("submit", function(event){
 });
 
 iscrtajTabelu();
+
 
 
 
