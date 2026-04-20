@@ -1,5 +1,163 @@
 let studenti = [
     {
+        brojIndeksa: "18/2025",
+        imePrezime: "Pera Peric",
+        godinaStudija: "2",
+        Smer: "Informatika",
+        datumUpisa: "2025-04-05",
+        naBudzetu: true
+    }
+];
+
+const studentsTableBody = document.getElementById("students-table-body");
+
+const studentsForm = document.getElementById("student-form");
+const brojIndeksaInput = document.getElementById("index-number");
+const imePrezimeInput = document.getElementById("student-name");
+const godinaStudijainput = document.getElementById("study-year");
+const smerInput = document.getElementById("department");
+const datumUpisaInput = document.getElementById("enrollment-date");
+const naBudzetuInput = document.getElementById("is-budget");
+
+function procitajPodatkeIzForme(){
+    return {
+        brojIndeksa: brojIndeksaInput.value,
+        imePrezime: imePrezimeInput.value,
+        godinaStudija: godinaStudijainput.value,
+        Smer: smerInput.value,
+        datumUpisa: datumUpisaInput.value,
+        naBudzetu: naBudzetuInput.checked
+    };
+}
+
+
+function iscrtajTabelu() {
+    const nizRedova = studenti.map(student => `
+        <tr data-broj-indeksa = "${student.brojIndeksa}">
+        <td>${student.brojIndeksa}</td>
+        <td>${student.imePrezime}</td>
+        <td>${student.godinaStudija}</td>
+        <td>${student.Smer}</td>
+        <td>${student.datumUpisa}</td>
+        <td>${student.naBudzetu ? "Da" : "Ne" }</td>
+        <td>
+            <button type = "button"
+                class = "obrisi-dugme" data-broj-indeksa = "${student.brojIndeksa}">
+                x
+            </button>
+        </td>
+        </tr>
+        `)
+        studentsTableBody.innerHTML = nizRedova.join("");
+}
+
+function sacuvajStudenta(){
+    const podaci = procitajPodatkeIzForme();
+
+    const indeksPostojeceg = studenti.findIndex(s => s.brojIndeksa === podaci.indeksPostojeceg);
+    if(indeksPostojeceg === -1){
+        studenti.push(podaci);
+    }else{
+        studenti[indeksPostojeceg] = podaci;
+    }
+    iscrtajTabelu();
+
+}
+
+studentsForm.addEventListener("submit", function(event){
+    event.preventDefault();
+    sacuvajStudenta();
+
+
+});
+
+iscrtajTabelu();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+let studenti = [
+    {
         brojIndeksa: "RA 12/2024",
         imePrezime: "Pera Peric",
         godineStudija: 2,
@@ -129,3 +287,4 @@ iscrtajTabelu();
 //knjiga
 
 //odin projects
+*/
