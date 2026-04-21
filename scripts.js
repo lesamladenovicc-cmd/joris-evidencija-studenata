@@ -18,6 +18,24 @@ const godinaStudijainput = document.getElementById("study-year");
 const smerInput = document.getElementById("department");
 const datumUpisaInput = document.getElementById("enrollment-date");
 const naBudzetuInput = document.getElementById("is-budget");
+const pretragaInput = document.getElementById("student-search");
+const pretragaDugme = document.getElementById("search-button");
+
+
+pretragaDugme.addEventListener("click", () => {
+    const tekst = pretragaInput.value;
+    const filtrirani = filtrirajStudente(tekst);
+    iscrtajTabelu(filtrirani);
+});
+
+pretragaInput.addEventListener("input", () => {
+    const tekst = pretragaInput.value;
+});
+
+
+function filtrirajStudente(tekst){
+    return studenti.filter(s => s.imePrezime.includes(tekst));
+}
 
 function procitajPodatkeIzForme(){
     return {
@@ -56,8 +74,8 @@ function izaberiStudentaIzTabele(brojIndeksa){
     popuniFormuIzStudenta(student);
 }
 
-function iscrtajTabelu() {
-    const nizRedova = studenti.map(student => `
+function iscrtajTabelu(niz = studenti) {
+    const nizRedova = niz.map(student => `
         <tr data-broj-indeksa = "${student.brojIndeksa}">
         <td>${student.brojIndeksa}</td>
         <td>${student.imePrezime}</td>
