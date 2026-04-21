@@ -30,6 +30,31 @@ function procitajPodatkeIzForme(){
     };
 }
 
+function poveziKlikNaRedove(){
+    const redovi = studentsTableBody.querySelectorAll("tr");
+
+    redovi.forEach(red => {
+        red.addEventListener("click", () => {
+            const brojIndeksa = red.dataset.brojIndeksa;
+            izaberiStudentaIzTabele(brojIndeksa);
+        });
+    });
+}
+
+function popuniFormuIzStudenta(student){
+        brojIndeksaInput.value = student.brojIndeksa,
+        imePrezimeInput.value = student.imePrezime,
+        godinaStudijainput.value = student.godinaStudija,
+        smerInput.value = student.Smer,
+        datumUpisaInput.value = student.datumUpisa,
+        naBudzetuInput.checked = student.naBudzetu
+
+}
+
+function izaberiStudentaIzTabele(brojIndeksa){
+    const student = studenti.find(s => s.brojIndeksa === brojIndeksa)
+    popuniFormuIzStudenta(student);
+}
 
 function iscrtajTabelu() {
     const nizRedova = studenti.map(student => `
@@ -51,6 +76,7 @@ function iscrtajTabelu() {
         studentsTableBody.innerHTML = nizRedova.join("");
 
         brisanjeStudenta();
+        poveziKlikNaRedove();
 }
 
 function sacuvajStudenta(){
