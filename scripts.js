@@ -133,8 +133,60 @@ class EvidencijaStudenata {
         });
     }
 }
+class Statistika{
+        constructor(studenti){
+            this.studenti = studenti;
+            this.kontejner = document.getElementById("statistike");
+        }
+        azuriraj(studenti){
+            this.studenti= studenti;
+            this.prikazati();
+        }
+        ukupno(){
+            return this.studenti.length;
+        }
+        naBudzetu(){
+            return this.studenti.filter(s=> s.naBudzetu === true).length;
+        }
+        naSamofinansiranju(){
+            return this.studenti.filter(s=> s.naBudzetu === false).length;
+        }
+        poSmeru(){
+            const rez = {};
+            this.studenti.forEach(s=> {
+                if(rez[s.smer]=== undefined){
+                    rez[s.smer] = 1;
+                }else{
+                    rez[s.smer]++;
+                }
+            });
+            return rez;
+        }
+        prikazi(){
+            const smerovi = this.poSmeru();
 
+            this.kontejner.innerHTML = `
+            <p>Ukupno: ${this.ukupno()}</p>   
+            <p>Budzet: ${this.naBudzetu()}</p>   
+            <p>Samofinansiranje: ${this.naSamofinansiranju()}</p>   
+            <p>Po Smeru: ${this.poSmeru()}</p>   
+            `
+        }
+    }
 const app = new EvidencijaStudenata();
+const stat = new Statistika(app.studenti);
+stat.prikazi();
+
+
+
+
+
+
+
+
+
+
+
 /*let studenti = [
     {
         brojIndeksa: "18/2025",
