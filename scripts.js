@@ -173,6 +173,30 @@ class Statistika{
             `
         }
     }
+    /* Sortiranje metoda
+    class Sorter {
+        constructor(studenti){
+            this.studenti = studenti;
+            this.trenutnaKolona = null;
+            this.rastuci = true;
+
+            document.getElementById("sort-index").addEventListener("click", () => this.sortiraj(brojIndeksa));
+            document.getElementById("sort-name").addEventListener("click", () => this.sortiraj(imePrezime));
+            document.getElementById("sort-year").addEventListener("click", () => this.sortiraj(godinaStudija));
+            document.getElementById("sort-department").addEventListener("click", () => this.sortiraj(smer));
+            document.getElementById("sort-enrollment").addEventListener("click", () => this.sortiraj(datumUpisa));
+        }
+        sortiraj(kolona){
+            if(this.trenutnaKolona === kolona){
+                this.rastuci = !this.rastuci;
+            }else{
+                this.trenutnaKolona = kolona;
+                this.rastuci = true
+            }
+
+            const sortirani = [...this.EvidencijaStudenata]
+        }
+    }*/
 const app = new EvidencijaStudenata();
 const stat = new Statistika(app.studenti);
 stat.prikazi();
