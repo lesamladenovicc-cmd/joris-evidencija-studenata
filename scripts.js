@@ -1,4 +1,141 @@
-let studenti = [
+class Student {
+    constructor(brojIndeksa, imePrezime, godinaStudija, smer, datumUpisa, naBudzetu) {
+        this.brojIndeksa = brojIndeksa;
+        this.imePrezime = imePrezime;
+        this.godinaStudija = godinaStudija;
+        this.smer = smer;
+        this.datumUpisa = datumUpisa;
+        this.naBudzetu = naBudzetu;
+    }
+}
+
+class EvidencijaStudenata {
+    constructor() {
+        this.studenti = [
+            new Student("18/2025", "Pera Peric", 2, "Informatika", "2025-04-05", true),
+            new Student("20/2025", "Mika Mikic", 1, "Matematika", "2025-09-01", false)
+        ];
+
+        this.studentsTableBody = document.getElementById("students-table-body");
+        this.studentsForm = document.getElementById("student-form");
+        this.brojIndeksaInput = document.getElementById("index-number");
+        this.imePrezimeInput = document.getElementById("student-name");
+        this.godinaStudijaInput = document.getElementById("study-year");
+        this.smerInput = document.getElementById("department");
+        this.datumUpisaInput = document.getElementById("enrollment-date");
+        this.naBudzetuInput = document.getElementById("is-budget");
+        this.pretragaInput = document.getElementById("student-search");
+        this.pretragaDugme = document.getElementById("search-button");
+
+        this.inicijalizuj();
+    }
+
+    inicijalizuj() {
+        this.studentsForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            this.sacuvajStudenta();
+        });
+
+        this.pretragaDugme.addEventListener("click", () => {
+            const tekst = this.pretragaInput.value;
+            const filtrirani = this.filtrirajStudente(tekst);
+            this.iscrtajTabelu(filtrirani);
+        });
+
+        this.iscrtajTabelu();
+    }
+
+    procitajPodatkeIzForme() {
+        return new Student(
+            this.brojIndeksaInput.value,
+            this.imePrezimeInput.value,
+            this.godinaStudijaInput.value,
+            this.smerInput.value,
+            this.datumUpisaInput.value,
+            this.naBudzetuInput.checked
+        );
+    }
+
+    popuniFormuIzStudenta(student) {
+        this.brojIndeksaInput.value = student.brojIndeksa;
+        this.imePrezimeInput.value = student.imePrezime;
+        this.godinaStudijaInput.value = student.godinaStudija;
+        this.smerInput.value = student.smer;
+        this.datumUpisaInput.value = student.datumUpisa;
+        this.naBudzetuInput.checked = student.naBudzetu;
+    }
+
+    izaberiStudentaIzTabele(brojIndeksa) {
+        const student = this.studenti.find(s => s.brojIndeksa === brojIndeksa);
+        if (!student) return;
+        this.popuniFormuIzStudenta(student);
+    }
+
+    sacuvajStudenta() {
+        const podaci = this.procitajPodatkeIzForme();
+        const indeksPostojeceg = this.studenti.findIndex(s => s.brojIndeksa === podaci.brojIndeksa);
+
+        if (indeksPostojeceg === -1) {
+            this.studenti.push(podaci);
+        } else {
+            this.studenti[indeksPostojeceg] = podaci;
+        }
+        this.iscrtajTabelu();
+    }
+
+    obrisiStudenta(brojIndeksa) {
+        this.studenti = this.studenti.filter(s => s.brojIndeksa !== brojIndeksa);
+        this.iscrtajTabelu();
+    }
+
+    filtrirajStudente(tekst) {
+        return this.studenti.filter(s => s.imePrezime.includes(tekst));
+    }
+
+    iscrtajTabelu(niz = this.studenti) {
+        const nizRedova = niz.map(student => `
+            <tr data-broj-indeksa="${student.brojIndeksa}">
+                <td>${student.brojIndeksa}</td>
+                <td>${student.imePrezime}</td>
+                <td>${student.godinaStudija}</td>
+                <td>${student.smer}</td>
+                <td>${student.datumUpisa}</td>
+                <td>${student.naBudzetu ? "Da" : "Ne"}</td>
+                <td>
+                    <button type="button" class="obrisi-dugme" data-broj-indeksa="${student.brojIndeksa}">
+                        x
+                    </button>
+                </td>
+            </tr>
+        `);
+
+        this.studentsTableBody.innerHTML = nizRedova.join("");
+        this.poveziKlikNaRedove();
+        this.poveziKlikNaDugmad();
+    }
+
+    poveziKlikNaRedove() {
+        const redovi = this.studentsTableBody.querySelectorAll("tr");
+        redovi.forEach(red => {
+            red.addEventListener("click", () => {
+                this.izaberiStudentaIzTabele(red.dataset.brojIndeksa);
+            });
+        });
+    }
+
+    poveziKlikNaDugmad() {
+        const dugmad = this.studentsTableBody.querySelectorAll(".obrisi-dugme");
+        dugmad.forEach(dugme => {
+            dugme.addEventListener("click", (event) => {
+                event.stopPropagation();
+                this.obrisiStudenta(dugme.dataset.brojIndeksa);
+            });
+        });
+    }
+}
+
+const app = new EvidencijaStudenata();
+/*let studenti = [
     {
         brojIndeksa: "18/2025",
         imePrezime: "Pera Peric",
@@ -135,90 +272,6 @@ studentsForm.addEventListener("submit", function(event){
 
 iscrtajTabelu();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
 let studenti = [
     {
         brojIndeksa: "RA 12/2024",
