@@ -249,10 +249,22 @@ class Statistika{
         }
     }
 
+    class Brojac{
+        constructor(EvidencijaStudenata){
+            this.EvidencijaStudenata = EvidencijaStudenata;
+            this.kontejner = document.getElementById("brojac");
+        }
+        azurirajNiz(niz){
+            this.kontejner.textContent = `Broj studenata u ovoj tabeli je ${niz.length}`;
+        }
+    }
+
 const app = new EvidencijaStudenata();
 const stat = new Statistika(app.studenti);
 const pag = new Paginacija(app);
 const res = new Reset(app, app.pretragaInput);
+const brojac = new Brojac(app);
+brojac.azurirajNiz(app.studenti);
 pag.prikazi();
 stat.prikazi();
 
