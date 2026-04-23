@@ -237,11 +237,25 @@ class Statistika{
 }
     }
 
+    class Reset{
+        constructor(EvidencijaStudenata, pretragaInput){
+            this.EvidencijaStudenata = EvidencijaStudenata;
+            this.pretragaInput = pretragaInput;
+
+            document.getElementById("reset-button").addEventListener("click", () => {
+                this.pretragaInput.value = " ";
+                this.EvidencijaStudenata.iscrtajTabelu();
+            }); 
+        }
+    }
+
 const app = new EvidencijaStudenata();
 const stat = new Statistika(app.studenti);
 const pag = new Paginacija(app);
+const res = new Reset(app, app.pretragaInput);
 pag.prikazi();
 stat.prikazi();
+
 
 
 
