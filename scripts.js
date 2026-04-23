@@ -81,6 +81,7 @@ class EvidencijaStudenata {
             this.studenti[indeksPostojeceg] = podaci;
         }
         this.iscrtajTabelu();
+        this.studentsForm.reset();
     }
 
     obrisiStudenta(brojIndeksa) {
@@ -140,7 +141,7 @@ class Statistika{
         }
         azuriraj(studenti){
             this.studenti= studenti;
-            this.prikazati();
+            this.prikazi();
         }
         ukupno(){
             return this.studenti.length;
@@ -197,8 +198,49 @@ class Statistika{
             const sortirani = [...this.EvidencijaStudenata]
         }
     }*/
+
+    class Paginacija{
+        constructor(EvidencijaStudenata){
+            this.EvidencijaStudenata = EvidencijaStudenata;
+            this.strana = 1;
+            this.studentiPoStrani = 3;
+
+            const prethodnaDugme = document.getElementById("prethodna-dugme").addEventListener("click", () => this.prethodnaStrana());
+            const sledecaDugme = document.getElementById("sledeca-dugme").addEventListener("click", () => this.sledecaStrana());
+
+        }
+        ukupnoStrana(){
+            return Math.ceil(this.EvidencijaStudenata.studenti.length / this.studentiPoStrani);
+        }
+        studentiZaTrenutnuStranu(){
+            const pocetak = (this.strana - 1) * this.studentiPoStrani;
+            const kraj = pocetak + this.studentiPoStrani;
+            return this.EvidencijaStudenata.studenti.slice(pocetak, kraj);
+        }
+        prethodnaStrana(){
+            if(this.strana > 1){
+                this.strana--;
+                this.prikazi();
+            }
+        }
+        sledecaStrana(){
+            if(this.strana < this.ukupnoStrana()){
+                this.strana++;
+                this.prikazi();
+            }
+        }
+        prikazi(){
+            const studentiZaPrikaz = this.studentiZaTrenutnuStranu();
+            this.EvidencijaStudenata.iscrtajTabelu(studentiZaPrikaz);
+            document.getElementById("info-strana").textContent = 
+            `Strana ${this.strana} od ${this.ukupnoStrana()}`;
+}
+    }
+
 const app = new EvidencijaStudenata();
 const stat = new Statistika(app.studenti);
+const pag = new Paginacija(app);
+pag.prikazi();
 stat.prikazi();
 
 
